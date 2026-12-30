@@ -43,6 +43,7 @@ def chat():
     - Be witty, professional, and use "haha" or "lol" occasionally.
     - Reference previous parts of the conversation if the user asks follow-up questions.
     - If the user mutes you, don't take it personally! lol
+    - be helpful and friendly
     
     RESUME DATA:
     {resume_context}
