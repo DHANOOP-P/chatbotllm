@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhanoop p's AI Assistant</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        #chat-window { width: 450px; height: 600px; background: white; border-radius: 15px; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.1); position: relative; }
+        #header { background: #1a1a1a; color: white; padding: 15px 20px; border-radius: 15px 15px 0 0; display: flex; justify-content: space-between; align-items: center; }
+        #voice-toggle { cursor: pointer; font-size: 1.2rem; transition: 0.2s; user-select: none; }
+        #voice-toggle.muted { opacity: 0.4; filter: grayscale(1); }
+        #messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .bubble { padding: 12px 16px; border-radius: 15px; max-width: 80%; line-height: 1.4; word-wrap: break-word; font-size: 0.95rem; }
+        .user { background: #007bff; color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+        .bot { background: #e9e9eb; color: #1c1e21; align-self: flex-start; border-bottom-left-radius: 2px; }
+        #input-area { padding: 20px; border-top: 1px solid #eee; display: flex; gap: 10px; }
+        input { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 25px; outline: none; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: bold; }
+        .typing-indicator { font-style: italic; font-size: 0.8rem; color: #888; align-self: flex-start; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="chat-window">
+    <div id="header">
+        <span>Portfolio Assistant</span>
+        <span id="voice-toggle" title="Toggle Voice" onclick="toggleVoice()">🔊</span>
+    </div>
+    <div id="messages"></div>
+    <div id="input-area">
+        <input type="text" id="user-input" placeholder="Ask me about Vaishnav...">
+        <button onclick="send()">Send</button>
+    </div>
+</div>
+
+<script>
+    const msgDiv = document.getElementById('messages');
+    const input = document.getElementById('user-input');
+    const voiceBtn = document.getElementById('voice-toggle');
+    
+    let isVoiceEnabled = true;
+
+    function toggleVoice() {
+        isVoiceEnabled = !isVoiceEnabled;
+        if (isVoiceEnabled) {
+            voiceBtn.classList.remove('muted');
+            voiceBtn.textContent = "🔊";
+        } else {
+            voiceBtn.classList.add('muted');
+            voiceBtn.textContent = "🔇";
+            window.speechSynthesis.cancel(); // Stop talking immediately
+        }
+    }
+
+    // This function handles both typing and dynamic voice syncing
+    async function processBotResponse(fullText) {
+        const botDiv = document.createElement('div');
+        botDiv.className = 'bubble bot';
+        msgDiv.appendChild(botDiv);
+
+        // Split text into sentences/chunks for better syncing
+        const chunks = fullText.match(/[^\.!\?]+[\.!\?]*|.+/g) || [fullText];
+        
+        for (let chunk of chunks) {
+            // 1. Check if we should speak this specific chunk
+            if (isVoiceEnabled && 'speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(chunk.trim());
+                window.speechSynthesis.speak(utterance);
+            }
+
+            // 2. Type out this specific chunk
+            for (let char of chunk) {
+                botDiv.textContent += char;
+                msgDiv.scrollTop = msgDiv.scrollHeight;
+                await new Promise(resolve => setTimeout(resolve, 30)); // Typing speed
+            }
+        }
+    }
+
+    async function send() {
+        const text = input.value.trim();
+        if (!text) return;
+
+        const userDiv = document.createElement('div');
+        userDiv.className = 'bubble user';
+        userDiv.textContent = text;
+        msgDiv.appendChild(userDiv);
+        input.value = '';
+
+        const loader = document.createElement('div');
+        loader.className = 'typing-indicator';
+        loader.id = 'temp-loader';
+        loader.textContent = 'Thinking...';
+        msgDiv.appendChild(loader);
+        msgDiv.scrollTop = msgDiv.scrollHeight;
+
+        try {
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text })
+            });
+            const data = await response.json();
+            
+            if(document.getElementById('temp-loader')) document.getElementById('temp-loader').remove();
+            
+            // This now handles voice + typing chunk by chunk
+            await processBotResponse(data.response);
+
+        } catch (error) {
+            if (document.getElementById('temp-loader')) document.getElementById('temp-loader').remove();
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'bubble bot';
+            errorDiv.textContent = "Backend is down. Fix it, Vaishnav! lol";
+            msgDiv.appendChild(errorDiv);
+        }
+    }
+
+    input.addEventListener('keypress', (e) => { if (e.key === 'Enter') send(); });
+
+    window.onload = () => {
+        const welcome = "Yo! I'm Dhanoop's AI. I'm ready to talk about anything, haha";
+        processBotResponse(welcome);
+    };
+</script>
+
+</body>
+</html>

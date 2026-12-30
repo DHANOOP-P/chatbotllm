@@ -1,0 +1,139 @@
+
+{
+    "personal_information": {
+      "name": "DHANOOP P",
+      "phone": "+91 8330840596",
+      "email": "dhanoopp6@gmail.com",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Portfolio"
+    },
+    "professional_summary": "Results-driven Full Stack Developer with hands-on experience in building scalable web applications using MERN Stack technologies, including React.js, Node.js, Express.js, and MongoDB. Skilled in frontend and backend development, RESTful API integration, authentication, database management, and responsive UI design. Experienced in integrating payment gateways, cloud services, and third-party APIs. Possess foundational knowledge of Python, Machine Learning, data preprocessing, and predictive modeling, with an interest in developing AI-powered software solutions. Strong problem-solving abilities with a passion for clean code, performance optimization, and continuous learning.",
+    "education": [
+      {
+        "university": "APJ Abdul Kalam Technological University",
+        "college": "Government Engineering College Wayanad",
+        "degree": "BTech in Computer Science",
+        "duration": "2021 - 2025"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Turn 360°",
+        "role": "Software Developer",
+        "location": "Palakkad, Kerala",
+        "duration": "Aug 2026 - Current",
+        "responsibilities": [
+          "Developed responsive and interactive web applications using React.js, Next.js, Tailwind CSS, JavaScript, and reusable UI components.",
+          "Built full-stack applications using the MERN stack, developing React.js frontends, Express.js REST APIs, and MongoDB database integrations.",
+          "Developed and maintained RESTful APIs using Node.js and Express.js, implementing CRUD operations, authentication, and seamless frontend-backend integration.",
+          "Designed and developed cross-platform mobile applications using React Native with API integration and responsive user interfaces.",
+          "Worked with MySQL for relational database design, queries, data management, and backend application integration; familiar with WordPress for website development and content management.",
+          "Participated in debugging, testing, performance optimization, and responsive design improvements to enhance user experience.",
+          "Collaborated with team members using Git and GitHub for version control, feature development, code reviews, and project management in an Agile environment."
+        ]
+      },
+      {
+        "company": "Druv 360°",
+        "role": "Junior MERN Stack Developer",
+        "location": "Kochi, Kerala",
+        "duration": "Oct 2025 - Jul 2026",
+        "responsibilities": [
+          "Developed and maintained scalable full-stack web applications using MongoDB, Express.js, React.js, and Node.js.",
+          "Designed responsive and mobile-friendly user interfaces using React.js, Tailwind CSS, and reusable UI components.",
+          "Built and integrated RESTful APIs for frontend and backend communication.",
+          "Optimized API calls and improved application performance, reducing loading time and enhancing user experience.",
+          "Collaborated with cross-functional teams to develop frontend and backend features in an agile development environment.",
+          "Worked on authentication systems, database operations, API integration, and application debugging.",
+          "Used Git and GitHub for version control, code management, and team collaboration."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "ServiceConnect",
+        "type": "Service Marketplace Platform",
+        "technologies": [
+          "React.js",
+          "Tailwind CSS",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "Redis",
+          "Stripe",
+          "Cloudinary"
+        ],
+        "description": [
+          "Developed a MERN-based service marketplace connecting customers with service providers across multiple business branches.",
+          "Built responsive React.js interfaces and RESTful APIs for service management, bookings, profiles, and reviews using Node.js, Express.js, and MongoDB.",
+          "Implemented JWT authentication and role-based access control for five user roles, including Customer, Service Provider, and Admin roles.",
+          "Integrated Stripe for payments, Redis for session management and caching, and Cloudinary for image uploads.",
+          "Developed protected routes and booking workflows while collaborating through Git and Agile methodologies."
+        ]
+      },
+      {
+        "name": "GamePlan",
+        "type": "Sports Management Platform",
+        "technologies": [
+          "React.js",
+          "Node.js",
+          "MongoDB",
+          "Express.js",
+          "Razorpay API"
+        ],
+        "description": [
+          "Developed a full-stack sports activity and event management platform using React.js, Node.js, Express.js, and MongoDB.",
+          "Built responsive user interfaces for event registration, scheduling, and sports activity management.",
+          "Integrated Razorpay payment gateway for secure payment processing and transaction management.",
+          "Developed RESTful APIs for authentication, user management, event handling, and payment integration.",
+          "Implemented backend database operations and API integration for efficient data management.",
+          "Improved application usability through reusable components and responsive frontend workflows."
+        ]
+      }
+    ],
+    "technical_skills": {
+      "programming_languages": [
+        "Java",
+        "Python",
+        "C",
+        "SQL",
+        "PHP",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "frameworks_and_technologies": [
+        "React.js",
+        "Next.js",
+        "React Native",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "JWT",
+        "Redis",
+        "MySQL"
+      ],
+      "ai_ml_and_data_science": [
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn",
+        "Exploratory Data Analysis (EDA)",
+        "Scikit-learn",
+        "Regression",
+        "Classification",
+        "Clustering",
+        "Model Evaluation",
+        "Hyperparameter Tuning",
+        "Natural Language Processing",
+        "Text Preprocessing",
+        "TF-IDF",
+        "Cosine Similarity",
+        "Sentence Transformers",
+        "Jupyter Notebook",
+        "Google Colab"
+      ]
+    }
+  }
+  
